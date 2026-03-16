@@ -1,0 +1,38 @@
+experiment_name: lstm_hourly_synth
+seed: 42
+output_dir: outputs/lstm_hourly_synth
+
+data:
+  csv_path: data/sample_energy_hourly.csv
+  timestamp_col: timestamp
+  target_col: load_mw
+  base_feature_cols:
+    - temperature_c
+    - humidity_pct
+  include_target_history: true
+  use_time_features: true
+  lookback: 168
+  horizon: 24
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  normalize: true
+  batch_size: 64
+  num_workers: 0
+
+model:
+  name: lstm
+  hidden_size: 128
+  num_layers: 2
+  dropout: 0.15
+
+training:
+  optimizer: adamw
+  loss: mse
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 12
+  early_stopping_patience: 4
+  clip_grad_norm: 1.0
+  monitor: val_mae
+  device: auto

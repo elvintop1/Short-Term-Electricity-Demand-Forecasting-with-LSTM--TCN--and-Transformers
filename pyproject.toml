@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stlf-electricity-benchmark"
+version = "0.1.0"
+description = "Short-term electricity demand forecasting benchmark with LSTM, TCN, and Transformer models"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]

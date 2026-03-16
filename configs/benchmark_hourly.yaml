@@ -1,0 +1,54 @@
+benchmark_name: hourly_synth_benchmark
+output_dir: outputs/benchmark_hourly
+seeds: [13, 42]
+
+common:
+  seed: 42
+  output_dir: outputs/tmp_placeholder
+  experiment_name: tmp_placeholder
+  data:
+    csv_path: data/sample_energy_hourly.csv
+    timestamp_col: timestamp
+    target_col: load_mw
+    base_feature_cols:
+      - temperature_c
+      - humidity_pct
+    include_target_history: true
+    use_time_features: true
+    lookback: 168
+    horizon: 24
+    train_ratio: 0.70
+    val_ratio: 0.15
+    test_ratio: 0.15
+    normalize: true
+    batch_size: 64
+    num_workers: 0
+  training:
+    optimizer: adamw
+    loss: mse
+    lr: 0.001
+    weight_decay: 0.0001
+    epochs: 8
+    early_stopping_patience: 3
+    clip_grad_norm: 1.0
+    monitor: val_mae
+    device: auto
+
+models:
+  - name: linear
+  - name: lstm
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.15
+  - name: tcn
+    hidden_size: 128
+    num_layers: 4
+    kernel_size: 3
+    dropout: 0.15
+  - name: transformer
+    d_model: 128
+    nhead: 4
+    num_layers: 3
+    dim_feedforward: 256
+    dropout: 0.10
+    pooling: last
